@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Novo Empréstimo</title>
+</head>
+<body>
+  <h1>Novo Empréstimo</h1>
+
+  <p>
+    Usuário: <strong><%= usuario ? usuario.nome : '' %></strong>
+    (<%= usuario ? usuario.tipo : '' %>)
+    | <a href="/emprestimos">Voltar</a>
+    <% if (usuario && usuario.tipo === 'FUNCIONARIO') { %>
+      | <a href="/livros">Gerenciar Livros</a>
+    <% } %>
+    | <a href="/logout">Sair</a>
+  </p>
+
+  <% if (erro) { %>
+    <p style="color:red;"><%= erro %></p>
+  <% } %>
+
+  <form action="/emprestimos/novo" method="POST">
+    <div>
+      <label for="livro_id">Livro:</label>
+      <select name="livro_id" id="livro_id" required>
+        <option value="">Selecione um livro</option>
+        <% livros.forEach(function(livro) { %>
+          <option value="<%= livro.id %>">
+            <%= livro.titulo %> - <%= livro.autor %>
+          </option>
+        <% }); %>
+      </select>
+    </div>
+
+    <div>
+      <label for="data_devolucao_prevista">
+        Data de devolução prevista (YYYY-MM-DD):
+      </label>
+      <input type="text" id="data_devolucao_prevista" name="data_devolucao_prevista" required />
+    </div>
+
+    <button type="submit">Confirmar Empréstimo</button>
+  </form>
+</body>
+</html>

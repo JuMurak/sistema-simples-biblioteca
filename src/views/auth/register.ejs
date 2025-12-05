@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Cadastro de Usuário</title>
+</head>
+<body>
+  <h1>Cadastro de Usuário</h1>
+
+  <p>
+    Logado como: <strong><%= usuario ? usuario.nome : '' %></strong>
+    (<%= usuario ? usuario.tipo : '' %>)
+    | <a href="/emprestimos">Meus Empréstimos</a>
+    <% if (usuario && usuario.tipo === 'FUNCIONARIO') { %>
+      | <a href="/livros">Gerenciar Livros</a>
+    <% } %>
+    | <a href="/logout">Sair</a>
+  </p>
+
+  <% if (erro) { %>
+    <p style="color:red;"><%= erro %></p>
+  <% } %>
+
+  <form action="/usuarios/novo" method="POST">
+    <div>
+      <label for="nome">Nome:</label>
+      <input type="text" id="nome" name="nome" required />
+    </div>
+
+    <div>
+      <label for="email">E-mail:</label>
+      <input type="email" id="email" name="email" required />
+    </div>
+
+    <div>
+      <label for="senha">Senha:</label>
+      <input type="password" id="senha" name="senha" required />
+    </div>
+
+    <div>
+      <label for="tipo">Tipo de usuário:</label>
+      <select id="tipo" name="tipo">
+        <option value="USUARIO">Usuário</option>
+        <option value="FUNCIONARIO">Funcionário</option>
+      </select>
+    </div>
+
+    <button type="submit">Cadastrar</button>
+  </form>
+</body>
+</html>
